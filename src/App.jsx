@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { OrderProvider, useOrders } from './OrderContext';
 import './App.css';
 
 const MENU = [
@@ -8,7 +8,7 @@ const MENU = [
   {id: 4 , name: 'Skhambane (Chips, lettuce, Vienna, Egg)', price: 35},
   {id: 5 , name: 'Skhambane (Chips, lettuce, Tomato, Red Onion, Russian, Egg)', price: 45},
   {id: 6 , name: 'Skhambane (Chips, lettuce, Tomato, Red Onion, Beef Petty, Egg)', price: 60},
-]
+];
 
 function App() {
   const [customerName, setCustomerName]= useState('');
