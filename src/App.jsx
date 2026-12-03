@@ -1,4 +1,4 @@
-import { OrderProvider, useOrders } from './OrderContext';
+import { OrderProvider, useOrders } from './OrderContext.jsx';
 import './App.css';
 
 const MENU = [
@@ -10,31 +10,16 @@ const MENU = [
   {id: 6 , name: 'Skhambane (Chips, lettuce, Tomato, Red Onion, Beef Petty, Egg)', price: 60},
 ];
 
-function App() {
-  const [customerName, setCustomerName]= useState('');
-  const [orders, setOrders]= useState([]);
+function KitchenBoard() {
+  const {
+    customerName,
+    setCustomerName,
+    orders,
+    placeOrder,
+    updateOrderStatus,
+} = useOrders();
 
-function placeOrder(menuItem){
-  const newOrder = {
-    id: orders.length + 1,
-    customer: customerName.trim() || 'Guest',
-    item: menuItem.name,
-    price: menuItem.price,
-    status: 'Received',
-  };
 
-  setOrders([...orders, newOrder]);
-}
-
-function updateOrderStatus(orderId, nextStatus){
-  const updateOrders = orders.map((order) =>{
-    if (order.id === orderId){
-      return{...order, status: nextStatus};
-    }
-    return order;
-  });
-setOrders(updateOrders);
-}
 const readyOrders = orders.filter((order) => order.status === 'Ready for Collection');
 
   return (
@@ -173,7 +158,15 @@ const readyOrders = orders.filter((order) => order.status === 'Ready for Collect
        </section>
     </div>
      </div>
-  )
+  );
   
 }
+
+  function App(){
+    return (
+      <OrderProvider>
+        <KitchenBoard />
+      </OrderProvider>
+    )
+  }
 export default App;
