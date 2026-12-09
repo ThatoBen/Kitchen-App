@@ -223,6 +223,15 @@ menu-info {
   background-color: #b45309;
 }
 
+.btn-cancel {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.btn-cancel:hover {
+  background-color: #dc2626;
+}
+
 .btn-accept {
   background-color: #2563eb;
   color: #ffffff;

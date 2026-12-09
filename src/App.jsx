@@ -17,6 +17,7 @@ function KitchenBoard() {
     orders,
     placeOrder,
     updateOrderStatus,
+    clearOrders,
 } = useOrders();
 
 
@@ -79,6 +80,11 @@ const readyOrders = orders.filter((order) => order.status === 'Ready for Collect
 
       <section className= 'panel'>
        <h2>Orders</h2>
+       {orders.length > 0 && (
+         <button type="button" className="btn-cancel" onClick={clearOrders}>
+           Clear Orders
+         </button>
+       )}
        {orders.length === 0 ? (
          <p className= 'empty-state'>No orders yet.Selet items from the menu.</p>
        ) : (
@@ -111,12 +117,14 @@ const readyOrders = orders.filter((order) => order.status === 'Ready for Collect
                     </div>
 
                     {order.status === 'Received' && (
+                    
                  <button
-                 type="button" className='btn-accept'
-                 onClick={() => updateOrderStatus(order.id, 'Accepted')}
+                   type="button" className='btn-accept'
+                   onClick={() => updateOrderStatus(order.id, 'Accepted')}
                  >
                    Accept Order
                  </button>
+               
                )}
 
                {order.status === 'Accepted' && (

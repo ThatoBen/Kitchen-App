@@ -38,6 +38,10 @@ export function OrderProvider({ children }) {
         setOrders([]);
         sessionStorage.removeItem('bens_kitchen_orders');
     }
+    
+    function cancelOrder(orderId) {
+        setOrders((orders) => orders.filter((order) => order.id !== orderId));
+    }
 
     return(
         <OrderContext.Provider
@@ -48,6 +52,7 @@ export function OrderProvider({ children }) {
             placeOrder,
             updateOrderStatus,
             clearOrders,
+            cancelOrder,
         }}
         >
             {children}
