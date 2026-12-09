@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { OrderProvider, useOrders } from './OrderContext.jsx';
 import './App.css';
 
@@ -18,7 +19,12 @@ function KitchenBoard() {
     placeOrder,
     updateOrderStatus,
     clearOrders,
-} = useOrders();
+  } = useOrders();
+
+  const [searchTerm, setSearchTerm] = useState('');
+  const filteredOrders = orders.filter((order) =>
+    order.customer.toLowerCase().includes(searchTerm.toLowerCase()),
+  );
 
 
 const readyOrders = orders.filter((order) => order.status === 'Ready for Collection');
@@ -80,6 +86,13 @@ const readyOrders = orders.filter((order) => order.status === 'Ready for Collect
 
       <section className= 'panel'>
        <h2>Orders</h2>
+       <input 
+       type = "text"
+       placeholder="Search by customer name"
+       value={searchTerm}
+       onChange={(e) => setSearchTerm(e.target.value)}
+       aria-label="Search orders by customer name"
+       />
        {orders.length > 0 && (
          <button type="button" className="btn-cancel" onClick={clearOrders}>
            Clear Orders
@@ -89,7 +102,7 @@ const readyOrders = orders.filter((order) => order.status === 'Ready for Collect
          <p className= 'empty-state'>No orders yet.Selet items from the menu.</p>
        ) : (
          <ul className='order-list'>
-           {orders.map((order) => (
+           {filteredOrders.map((order) => (
              <li 
              key={order.id}
                className={`order-card ${order.status === 'Ready for Collection' ? 'ready' : ''}`}
