@@ -27,10 +27,12 @@ function KitchenBoard() {
   );
 
 const readyOrders = orders.filter((order) => order.status === 'Ready for Collection');
-
-const totalRevenue = readyOrders.reduce((total, order) => order.price, 0);
+const collectedOrders = orders.filter((order) => order.status === 'Collected');
+const totalRevenue = orders
+   .filter((order) => order.status === 'Ready for Collection' || order.status === 'Collected')  
+   .reduce((total, order) => total + order.price, 0);
   return (
-    <div className='app-countainer'>
+    <div className='app-container'>
       <header className= "app-header">
       <h1>Ben's Kitchen</h1>
       <p>Fresh Kasi Favourites 
@@ -119,7 +121,9 @@ const totalRevenue = readyOrders.reduce((total, order) => order.price, 0);
                           ? 'badge-accepted'
                           : order.status === 'Preparing'
                           ? 'badge-preparing'
-                          : 'badge-ready'
+                          : order.status === 'Ready for Collection'
+                          ? 'badge-ready'
+                          : 'badge-collected'
                   }`}
                   >
                    {order.status}
@@ -159,6 +163,16 @@ const totalRevenue = readyOrders.reduce((total, order) => order.price, 0);
                    Mark Ready for Collection
                  </button>
                )}
+
+               {order.status === 'Ready for Collection' && (
+                <button
+                type='button'
+                className='btn-collected'
+                onClick={() => updateOrderStatus(order.id, 'Collected')}
+                >
+                  Mark as Collected 
+                </button>
+               )}
              </li>
            ))}
          </ul>
@@ -176,9 +190,24 @@ const totalRevenue = readyOrders.reduce((total, order) => order.price, 0);
              </li>
            ))}
          </ul>
+         <p className="total-revenue">
            Total Revenue: R{totalRevenue.toFixed(2)}
+           </p>
         </>
        )}
+
+       <h2>Collected Orders ({collectedOrders.length})</h2>
+       {collectedOrders.length === 0 ? (
+        <p>No orders collected yet.</p>
+      ):(
+        <ul>
+          {collectedOrders.map((order) => (
+            <li key={order.id}>
+              #{order.id} - {order.customer} - {order.item} - R{order.price.toFixed(2)}
+            </li>
+          ))}
+        </ul>
+      )}
        </section>
     </div>
      </div>

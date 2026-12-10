@@ -12,7 +12,7 @@ line-height: 1.5;
 padding: 2rem 2rem;
 }
 
-.app container {
+.app-container {
   max-width: 1050px;
   margin: 0%;
 }
@@ -51,15 +51,8 @@ margin-bottom: 0.25rem;
 
 .board-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  flex-direction: column;
   gap: 1.75rem;
-  align-items: start;
-}
-
-@media (max-width: 768px) {
-  .board-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .panel {
@@ -271,4 +264,18 @@ menu-info {
   font-size: 1.1rem;
   margin-top: 0.75rem;
   color: #065f46;
+}
+
+.badge-collected {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+.btn-collected {
+  background-color: #4b5563;
+  color: #ffffff;
+}
+
+.btn-collected:hover {
+  background-color: #374151;
 }
