@@ -266,3 +266,9 @@ menu-info {
   padding: 1.5rem;
 }
 
+.total-revenue {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-top: 0.75rem;
+  color: #065f46;
+}
