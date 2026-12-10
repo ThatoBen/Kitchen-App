@@ -26,9 +26,9 @@ function KitchenBoard() {
     order.customer.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
-
 const readyOrders = orders.filter((order) => order.status === 'Ready for Collection');
 
+const totalRevenue = readyOrders.reduce((total, order) => order.price, 0);
   return (
     <div className='app-countainer'>
       <header className= "app-header">
@@ -168,6 +168,7 @@ const readyOrders = orders.filter((order) => order.status === 'Ready for Collect
        {readyOrders.length === 0 ? (
          <p>No orders ready for collection.</p>
        ) : (
+        <>
          <ul>
            {readyOrders.map((order) => (
              <li key={order.id}>
@@ -175,6 +176,8 @@ const readyOrders = orders.filter((order) => order.status === 'Ready for Collect
              </li>
            ))}
          </ul>
+           Total Revenue: R{totalRevenue.toFixed(2)}
+        </>
        )}
        </section>
     </div>
