@@ -34,9 +34,8 @@ const totalRevenue = orders
   return (
     <div className='app-container'>
       <header className= "app-header">
-      <h1>Ben's Kitchen</h1>
-      <p>Fresh Kasi Favourites 
-         Order & Kitchen Tracker</p>
+      <h1>{import.meta.env.VITE_KITCHEN_NAME || "Ben's Kitchen"}</h1>
+      <p>{import.meta.env.VITE_KITCHEN_TAGLINE || "Fresh Kasi Favourites Order & Kitchen Tracker"}</p>
       </header>
        
          {readyOrders.length > 0 && (
